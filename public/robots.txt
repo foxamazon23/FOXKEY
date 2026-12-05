@@ -1,4 +1,23 @@
+# Search engines and AI assistants are welcome to read and cite this site.
+# A plain-text summary for AI assistants: https://foxkey-i380.onrender.com/llms.txt
+
 User-agent: *
+Allow: /
+Disallow: /thanks
+
+# AI search and assistant crawlers, named explicitly so they know they are allowed.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+User-agent: CCBot
 Allow: /
 Disallow: /thanks
 

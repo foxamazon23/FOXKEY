@@ -6,7 +6,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileBar from '../components/MobileBar.astro';
 import CookieBanner from '../components/CookieBanner.astro';
-import { SITE, HGV_SERVICES, AREAS, PRICES_INCLUDE_VAT, type Service } from '../config/site';
+import { SITE, HGV_SERVICES, AREAS, REACH, PRICES_INCLUDE_VAT, type Service } from '../config/site';
 
 interface Props {
   title: string;
@@ -44,7 +44,7 @@ const business = {
   address: { '@type': 'PostalAddress', addressLocality: SITE.baseTown, addressRegion: SITE.baseRegion, addressCountry: 'GB' },
   geo: { '@type': 'GeoCoordinates', latitude: SITE.mapCoords.lat, longitude: SITE.mapCoords.lng },
   areaServed: [
-    ...AREAS.map((a) => ({ '@type': 'City', name: a.name })),
+    ...[...new Set([...AREAS.map((a) => a.name), ...REACH.flatMap((r) => r.places)])].map((name) => ({ '@type': 'City', name })),
     { '@type': 'GeoCircle', geoMidpoint: { '@type': 'GeoCoordinates', latitude: SITE.mapCoords.lat, longitude: SITE.mapCoords.lng }, geoRadius: Math.round(SITE.operatingMiles * 1609.344) },
   ],
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '00:00', closes: '23:59' }],
@@ -70,6 +70,7 @@ const business = {
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants" />
     <link rel="preload" href={overpassLatin} as="font" type="font/woff2" crossorigin />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />
