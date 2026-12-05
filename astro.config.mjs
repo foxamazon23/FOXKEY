@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // IMPORTANT: change `site` to your real domain before deploying (used for sitemap, canonical URLs and Open Graph).
 export default defineConfig({
-  site: 'https://foxkeyauto.co.uk',
+  site: 'https://foxkey-i380.onrender.com',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },

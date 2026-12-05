@@ -36,8 +36,8 @@ export const SITE = {
   name: 'FoxKey HGV',
   shortName: 'FoxKey',
   tagline: 'Mobile HGV & Lorry Locksmith and Diagnostics',
-  /** Change to your real domain before deploying (also update astro.config.mjs). */
-  url: 'https://foxkeyauto.co.uk',
+  /** Live address on Render. If you move to your own domain, change it here and in astro.config.mjs and public/robots.txt. */
+  url: 'https://foxkey-i380.onrender.com',
   baseTown: 'Goole',
   baseRegion: 'East Yorkshire',
   /** Public description of where we are based – no street address is published. */
