@@ -15,6 +15,7 @@ Astro 5 + Tailwind 4 static site for **FoxKey HGV**, a mobile lorry/HGV locksmit
 - The mobile call bar hides while the page's own `#hero-cta` is on screen. Fixed bottom chrome is marked `data-bottom-chrome`; a focusin script scrolls focused elements clear of it, and the cookie notice reserves body padding while shown.
 - Price tabs on /prices are set up by an inline script right after the panels (no layout shift). Without JS both lists show.
 - Assets: `npm run assets` renders the OG image and logo.png in Chromium with the site font, and writes the favicon, apple-touch-icon, icon-512 and the manifest.
+- `/llms.txt` (llmstxt.org summary for AI assistants) is generated from `site.ts` by `src/pages/llms.txt.ts`, so prices, coverage, makes and FAQs stay in sync; served as UTF-8 text (`render.yaml`, `public/_headers`).
 - Tailwind scans `src` only (`@import "tailwindcss" source("..")`).
 - Copy: no em/en dashes as punctuation in our copy; the owner's exact strings (hero headlines, tagline, price-list item names) keep theirs.
 - Placeholders that would read as unfinished (`FLEET_DISCOUNT = 'XX%'`) stay hidden until set (`HAS_FLEET_DISCOUNT`).
